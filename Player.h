@@ -1,0 +1,13 @@
+//
+// Created by hahnse on 11/5/2026.
+//
+
+#ifndef CONNECT4FINALPROJECT_PLAYER_H
+#define CONNECT4FINALPROJECT_PLAYER_H
+
+
+class Player {
+};
+
+
+#endif //CONNECT4FINALPROJECT_PLAYER_H
