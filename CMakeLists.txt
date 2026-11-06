@@ -16,4 +16,12 @@ add_executable(Connect4FinalProject
         HumanPlayer.cpp
         HumanPlayer.h
         AIPlayer.cpp
-        AIPlayer.h)
+        AIPlayer.h
+        AIStrategy.cpp
+        AIStrategy.h
+        RandomStrategy.cpp
+        RandomStrategy.h
+        TacticalStrategy.cpp
+        TacticalStrategy.h
+        MinimaxStrategy.cpp
+        MinimaxStrategy.h)

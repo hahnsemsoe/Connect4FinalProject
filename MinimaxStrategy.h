@@ -1,0 +1,13 @@
+//
+// Created by mangaranm on 11/6/2026.
+//
+
+#ifndef CONNECT4FINALPROJECT_MINIMAXSTRATEGY_H
+#define CONNECT4FINALPROJECT_MINIMAXSTRATEGY_H
+
+
+class MinimaxStrategy {
+};
+
+
+#endif //CONNECT4FINALPROJECT_MINIMAXSTRATEGY_H
