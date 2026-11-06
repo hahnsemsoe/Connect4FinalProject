@@ -19,7 +19,7 @@ int HumanPlayer::getMove(const Board& board) {
             std::cin.clear();
             std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
         } else {
-            column--; // Convert from 1-7 to 0-6
+            column--; // convert from 1-7 to 0-6
 
             if (column < 0 || column >= Board::COLS) {
                 std::cout << "Invalid column. Choose between 1 and " << Board::COLS << "." << std::endl;

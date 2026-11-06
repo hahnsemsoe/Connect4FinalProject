@@ -14,6 +14,7 @@ public:
 
     virtual ~Player() = default;
 
+    // pure virtual (abstract), class can't be instantiated
     virtual int getMove(const Board& board) = 0;
     virtual std::string name() const = 0;
 
