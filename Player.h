@@ -5,7 +5,7 @@
 #ifndef CONNECT4FINALPROJECT_PLAYER_H
 #define CONNECT4FINALPROJECT_PLAYER_H
 
-#include "Board.h"
+#include "Board.h"      // for Piece
 #include <string>
 
 class Player {
