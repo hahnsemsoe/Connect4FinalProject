@@ -5,6 +5,7 @@
 #ifndef CONNECT4FINALPROJECT_GAME_H
 #define CONNECT4FINALPROJECT_GAME_H
 
+enum class GameResult {Player1Win, Player2Win, Draw};
 
 class Game {
 };
