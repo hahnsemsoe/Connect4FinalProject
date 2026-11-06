@@ -12,4 +12,8 @@ add_executable(Connect4FinalProject
         Board.cpp
         Board.h
         Player.cpp
-        Player.h)
+        Player.h
+        HumanPlayer.cpp
+        HumanPlayer.h
+        AIPlayer.cpp
+        AIPlayer.h)

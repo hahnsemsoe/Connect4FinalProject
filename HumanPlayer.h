@@ -1,0 +1,13 @@
+//
+// Created by mangaranm on 11/5/2026.
+//
+
+#ifndef CONNECT4FINALPROJECT_HUMANPLAYER_H
+#define CONNECT4FINALPROJECT_HUMANPLAYER_H
+
+
+class HumanPlayer {
+};
+
+
+#endif //CONNECT4FINALPROJECT_HUMANPLAYER_H

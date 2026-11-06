@@ -1,0 +1,13 @@
+//
+// Created by mangaranm on 11/5/2026.
+//
+
+#ifndef CONNECT4FINALPROJECT_AIPLAYER_H
+#define CONNECT4FINALPROJECT_AIPLAYER_H
+
+
+class AIPlayer {
+};
+
+
+#endif //CONNECT4FINALPROJECT_AIPLAYER_H
