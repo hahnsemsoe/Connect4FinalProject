@@ -6,7 +6,7 @@
 #define CONNECT4FINALPROJECT_BOARD_H
 #include <array>
 #include <iosfwd>
-
+//test
 enum class Piece {Empty, Red, Yellow};
 
 class Board {
