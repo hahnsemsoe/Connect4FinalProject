@@ -3,6 +3,7 @@
 //
 
 #include "Board.h"
+#include <ostream>
 //Test
 Board::Board() {reset();}
 
@@ -39,3 +40,39 @@ bool Board::isFull() const {
     return true;
 }
 
+
+void Board::print(std::ostream& out) const {
+    out << "\n 1 2 3 4 5 6 7\n";
+    for (int r = ROWS - 1; r >= 0; --r) {      // top row first
+        out << '|';
+        for (int c = 0; c < COLS; ++c) {
+            char ch = '.';
+            if (grid_[r][c] == Piece::Red) ch = 'X';
+            else if (grid_[r][c] == Piece::Yellow) ch = 'O';
+            out << ch << '|';
+        }
+        out << '\n';
+    }
+    out << "---------------\n";
+}
+
+bool Board::checkWin(Piece p) const {
+    // right, up, up-right, up-left
+    const int dirs[4][2] = {{0, 1}, {1, 0}, {1, 1}, {1, -1}};
+    for (int r = 0; r < ROWS; ++r) {
+        for (int c = 0; c < COLS; ++c) {
+            for (const auto& d : dirs) {
+                int count = 0;
+                for (int k = 0; k < 4; ++k) {
+                    int rr = r + d[0] * k;
+                    int cc = c + d[1] * k;
+                    if (rr < 0 || rr >= ROWS || cc < 0 || cc >= COLS) break;
+                    if (grid_[rr][cc] != p) break;
+                    ++count;
+                }
+                if (count == 4) return true;
+            }
+        }
+    }
+    return false;
+}
