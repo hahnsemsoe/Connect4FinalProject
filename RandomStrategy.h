@@ -11,7 +11,15 @@ class RandomStrategy : public AIStrategy {
     public:
     RandomStrategy();
     ~RandomStrategy() override;
-    int chooseMove(Board board, Piece piece) override;
+    int chooseMove(Board board, Piece piece) override {
+        bool validMove = false;
+        while (!validMove) {
+            int randomValue = std::rand() % 7 + 1;  // random number 1-7
+            if (!board.isColumnFull(randomValue)) {
+                return randomValue - 1;             // from 1-7 to 0-6
+            }
+        }
+    }
 };
 
 
