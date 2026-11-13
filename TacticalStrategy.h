@@ -8,6 +8,10 @@
 
 
 class TacticalStrategy : public AIStrategy {
+    public:
+    TacticalStrategy();
+    ~TacticalStrategy() override;
+    int chooseMove(Board board, Piece piece) override;
 };
 
 

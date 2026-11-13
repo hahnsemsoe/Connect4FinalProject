@@ -8,6 +8,10 @@
 
 
 class RandomStrategy : public AIStrategy {
+    public:
+    RandomStrategy();
+    ~RandomStrategy() override;
+    int chooseMove(Board board, Piece piece) override;
 };
 
 

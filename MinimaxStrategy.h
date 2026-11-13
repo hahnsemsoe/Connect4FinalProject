@@ -8,6 +8,10 @@
 
 
 class MinimaxStrategy : public AIStrategy {
+    public:
+    MinimaxStrategy();
+    ~MinimaxStrategy() override;
+    int chooseMove(Board board, Piece piece) override;
 };
 
 
