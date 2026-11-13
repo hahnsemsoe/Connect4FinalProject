@@ -4,9 +4,10 @@
 
 #ifndef CONNECT4FINALPROJECT_TACTICALSTRATEGY_H
 #define CONNECT4FINALPROJECT_TACTICALSTRATEGY_H
+#include "AIStrategy.h"
 
 
-class TacticalStrategy {
+class TacticalStrategy : public AIStrategy {
 };
 
 

@@ -4,9 +4,10 @@
 
 #ifndef CONNECT4FINALPROJECT_MINIMAXSTRATEGY_H
 #define CONNECT4FINALPROJECT_MINIMAXSTRATEGY_H
+#include "AIStrategy.h"
 
 
-class MinimaxStrategy {
+class MinimaxStrategy : public AIStrategy {
 };
 
 

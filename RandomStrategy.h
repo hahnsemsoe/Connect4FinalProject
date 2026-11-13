@@ -4,9 +4,10 @@
 
 #ifndef CONNECT4FINALPROJECT_RANDOMSTRATEGY_H
 #define CONNECT4FINALPROJECT_RANDOMSTRATEGY_H
+#include "AIStrategy.h"
 
 
-class RandomStrategy {
+class RandomStrategy : public AIStrategy {
 };
 
 
