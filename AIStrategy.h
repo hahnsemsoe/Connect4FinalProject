@@ -7,6 +7,8 @@
 
 
 class AIStrategy {
+    virtual ~AIStrategy() = 0;
+    virtual int chooseMove() = 0;
 };
 
 
