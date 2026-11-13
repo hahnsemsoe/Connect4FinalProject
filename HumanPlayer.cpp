@@ -14,6 +14,9 @@ int HumanPlayer::getMove(const Board& board) {
         std::cout << "Enter a column (1-" << Board::COLS << "): ";
 
         if (!(std::cin >> column)) {
+            if (std::cin.eof()) {
+                throw std::runtime_error("Input closed");
+            }
             std::cout << "Invalid input. Please enter a number." << std::endl;
             // fully clearing cin buffer
             std::cin.clear();
@@ -32,4 +35,7 @@ int HumanPlayer::getMove(const Board& board) {
     }
 
     return column;
+}
+std::string HumanPlayer::name() const {
+    return "Human";
 }
