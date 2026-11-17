@@ -5,12 +5,11 @@
 #ifndef CONNECT4FINALPROJECT_AISTRATEGY_H
 #define CONNECT4FINALPROJECT_AISTRATEGY_H
 
-#include "AIPlayer.h"
-
+#include "Board.h"
 
 class AIStrategy {
 public:
-    virtual ~AIStrategy() = 0;
+    virtual ~AIStrategy() = default;
     virtual int chooseMove(Board board, Piece piece) = 0;
 };
 
