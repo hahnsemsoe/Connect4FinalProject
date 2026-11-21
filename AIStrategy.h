@@ -10,7 +10,7 @@
 class AIStrategy {
 public:
     virtual ~AIStrategy() = default;
-    virtual int chooseMove(Board board, Piece piece) = 0;
+    virtual int chooseMove(Board& board, Piece piece) = 0;
 };
 
 
