@@ -20,7 +20,7 @@ public:
         return strategy_->chooseMove(board, piece_);
     };
     std::string name() const override {
-        return "AI";
+        return "AI (" + strategy_->name() + ")";
     };
 };
 

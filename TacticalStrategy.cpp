@@ -53,3 +53,7 @@ int TacticalStrategy::chooseMove(const Board& board, Piece piece) {
     // Board is full, game shouldn't ask for a move but works as safeguard
     return -1;
 }
+
+std::string TacticalStrategy::name() const {
+    return "Tactical";
+}

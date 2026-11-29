@@ -29,6 +29,7 @@ public:
     TacticalStrategy() = default;
     ~TacticalStrategy() override = default;
     int chooseMove(const Board& board, Piece piece) override;
+    std::string name() const override;
 };
 
 
