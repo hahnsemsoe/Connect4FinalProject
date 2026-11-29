@@ -76,3 +76,12 @@ bool Board::checkWin(Piece p) const {
     }
     return false;
 }
+
+bool Board::undoMove(int col) {
+    if (col < 0 || col >= COLS || heights_[col] == 0) {
+        return false;
+    }
+    --heights_[col];
+    grid_[heights_[col]][col] = Piece::Empty;
+    return true;
+}

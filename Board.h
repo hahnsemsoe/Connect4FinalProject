@@ -26,6 +26,8 @@ public:
 
     void print(std::ostream& out) const;
 
+    bool undoMove(int col);
+
 private:
     std::array<std::array<Piece, COLS>, ROWS> grid_{};
     std::array<int, COLS> heights_{};
