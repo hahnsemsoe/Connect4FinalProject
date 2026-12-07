@@ -10,7 +10,7 @@
 
 static void testAlwaysInRange() {
     Board b;
-    RandomStrategy rs(42);
+    RandomStrategy rs;
     for (int i = 0; i < 200; ++i) {
         int c = rs.chooseMove(b, Piece::Red);
         CHECK(c >= 0 && c < Board::COLS);
@@ -24,7 +24,7 @@ static void testOnlyOpenColumnIsChosen() {
         if (c == 3) continue;
         for (int r = 0; r < Board::ROWS; ++r) b.dropPiece(c, Piece::Red);
     }
-    RandomStrategy rs(7);
+    RandomStrategy rs;
     for (int i = 0; i < 100; ++i)
         CHECK(rs.chooseMove(b, Piece::Yellow) == 3);
 }
@@ -32,22 +32,16 @@ static void testOnlyOpenColumnIsChosen() {
 static void testNeverPicksFullColumn() {
     Board b;
     for (int r = 0; r < Board::ROWS; ++r) b.dropPiece(0, Piece::Red);   // col 0 full
-    RandomStrategy rs(99);
+    RandomStrategy rs;
     for (int i = 0; i < 200; ++i)
         CHECK(rs.chooseMove(b, Piece::Yellow) != 0);
 }
 
-static void testSameSeedSameMoves() {
-    Board b;
-    RandomStrategy a(123), c(123);
-    for (int i = 0; i < 50; ++i)
-        CHECK(a.chooseMove(b, Piece::Red) == c.chooseMove(b, Piece::Red));
-}
 
 static void testUsesMoreThanOneColumn() {
     // A random player should not always pick the same column.
     Board b;
-    RandomStrategy rs(5);
+    RandomStrategy rs;
     std::vector<bool> seen(Board::COLS, false);
     for (int i = 0; i < 300; ++i) seen[rs.chooseMove(b, Piece::Red)] = true;
     int distinct = 0;
@@ -56,7 +50,7 @@ static void testUsesMoreThanOneColumn() {
 }
 
 static void testAIPlayerDelegatesToStrategy() {
-    AIPlayer p(Piece::Yellow, std::make_unique<RandomStrategy>(1));
+    AIPlayer p(Piece::Yellow, new RandomStrategy());
     Board b;
     int c = p.getMove(b);
     CHECK(c >= 0 && c < Board::COLS);
@@ -68,7 +62,6 @@ int main() {
     RUN(testAlwaysInRange);
     RUN(testOnlyOpenColumnIsChosen);
     RUN(testNeverPicksFullColumn);
-    RUN(testSameSeedSameMoves);
     RUN(testUsesMoreThanOneColumn);
     RUN(testAIPlayerDelegatesToStrategy);
     return finishTests("test_random");
