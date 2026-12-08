@@ -21,7 +21,7 @@ add_executable(Connect4FinalProject main.cpp)
 target_link_libraries(Connect4FinalProject connect4_core)
 
 enable_testing()
-foreach(t test_board test_random test_game)
+foreach(t test_board test_random test_game test_input)
     add_executable(${t} tests/${t}.cpp)
     target_link_libraries(${t} connect4_core)
     add_test(NAME ${t} COMMAND ${t})
