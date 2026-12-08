@@ -71,9 +71,9 @@ static void testRandomVsRandomAlwaysFinishes() {
     int finished = 0;
     for (unsigned seed = 0; seed < 300; ++seed) {
         Game g(std::unique_ptr<Player>(new AIPlayer(Piece::Red,
-                   std::unique_ptr<AIStrategy>(new RandomStrategy(seed)))),
+                   new RandomStrategy())),
                std::unique_ptr<Player>(new AIPlayer(Piece::Yellow,
-                   std::unique_ptr<AIStrategy>(new RandomStrategy(seed + 1000)))));
+                   new RandomStrategy())));
         GameResult r = g.play(false);
         if (r == GameResult::Player1Win || r == GameResult::Player2Win ||
             r == GameResult::Draw) ++finished;

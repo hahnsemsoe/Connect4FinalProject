@@ -15,6 +15,10 @@ class AIPlayer : public Player {
     AIStrategy* strategy_;
 public:
     AIPlayer(Piece piece, AIStrategy* strategy) : Player(piece), strategy_{strategy} {}
+    ~AIPlayer() override {delete strategy_;}
+    AIPlayer(const AIPlayer&) = delete;
+    AIPlayer& operator=(const AIPlayer&) = delete;
+
 
     int getMove(const Board& board) override {
         return strategy_->chooseMove(board, piece_);
